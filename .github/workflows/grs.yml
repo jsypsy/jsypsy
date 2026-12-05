@@ -19,9 +19,10 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=20&custom_title=Language Usage
           path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+          # GRS_TOKEN (PAT) includes private repos; falls back to public-only GITHUB_TOKEN
+          token: ${{ secrets.GRS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Commit cards
         run: |
